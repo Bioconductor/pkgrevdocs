@@ -5,6 +5,8 @@ Quarto copies book chapter titles into llms.txt with their Pandoc span markup
 as plain titles ("3 R mechanics") and adds the one-line summary blockquote the
 llms.txt format expects under the H1. It is a no-op when llms.txt is absent
 (e.g. a pdf- or epub-only render).
+
+Adapted from The RBioc Book, https://github.com/seandavi/RBiocBook (CC BY 4.0).
 """
 
 import os

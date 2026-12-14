@@ -1,5 +1,6 @@
 #!/usr/bin/env Rscript
 # Dependency-completeness lint for the book.
+# Adapted from The RBioc Book, https://github.com/seandavi/RBiocBook (CC BY 4.0).
 #
 # Scans every chapter listed in _quarto.yml for the R packages it uses
 # (library/require/requireNamespace/pkg::) and fails if any are NOT declared in
