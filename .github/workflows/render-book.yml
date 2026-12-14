@@ -1,5 +1,5 @@
 # Render the book inside the prebuilt container image
-# (ghcr.io/<owner>/contributions.bioconductor.org), which already has R, the
+# (ghcr.io/<owner>/pkgrevdocs), which already has R, the
 # packages listed in DESCRIPTION and Quarto. No per-run package install, so the
 # render starts in seconds. The image is produced by build-image.yml; it is
 # rebuilt there when DESCRIPTION changes, and the book is then rendered again
@@ -44,7 +44,7 @@ jobs:
       - id: name
         env:
           OWNER: ${{ github.repository_owner }}
-        run: echo "name=ghcr.io/${OWNER,,}/contributions.bioconductor.org:latest" >> "$GITHUB_OUTPUT"
+        run: echo "name=ghcr.io/${OWNER,,}/pkgrevdocs:latest" >> "$GITHUB_OUTPUT"
 
   render:
     needs: image
