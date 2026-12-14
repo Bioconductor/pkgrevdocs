@@ -1,20 +1,36 @@
-Package: contributions
-Type: Book
-Title: The Bioconductor Contributions Guidelines
-Description: This book contains development, maintenance, and peer review
-  guidelines for the Bioconductor project.
-Version: 1.0.1
-Date: 2021-08-19
-Imports:
-  BiocStyle,
-  emo,
-  knitr
-Suggests:
-  bookdown,
-  downlit,
-  xml2,
-  bslib,
-  BiocManager,
-  BiocStyle,
-  withr
-Remotes: hadley/emo, r-lib/downlit
+Package: contributions.bioconductor.org
+Title: Bioconductor Packages: Development, Maintenance, and Peer Review
+Description: The Bioconductor project promotes high-quality, well documented,
+  and interoperable software. These guidelines help to achieve this objective;
+  they are not meant to put undue burden on package authors, and authors having
+  difficulty satisfying guidelines should seek advice on the
+  [bioc-devel][bioc-devel-mail] mailing list. This file lists the R packages
+  the Quarto book needs to render; the book is not an R package.
+Version: 0.99.0
+Date: 2026-11-11
+Authors@R: c(
+    person("Kevin", "Rue-Albrecht", , "kevinrue67@gmail.com", role = c("aut", "cre")),
+    person("Daniela", "Cassol", role = "aut"),
+    person("Johannes", "Rainer", role = "aut"),
+    person("Lori", "Shepherd", role = "aut"),
+    person("Marcel Ramos", "Pérez", role = "aut"),
+    person("Martin", "Morgan", role = "aut")
+  )
+URL: https://contributions.bioconductor.org,
+    https://github.com/Bioconductor/pkgrevdocs
+BugReports: https://github.com/Bioconductor/pkgrevdocs/issues
+Depends:
+    R (>= 4.3),
+    BiocManager,
+    BiocStyle,
+    BiocVersion,
+    downlit,
+    glue,
+    knitr,
+    rmarkdown,
+    sessioninfo,
+    xml2
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+License: CC BY 4.0
+SystemRequirements: quarto
