@@ -3,6 +3,7 @@ project:
   # Render only the book itself: README.md and docs/ are not chapters.
   render:
     - index.qmd
+    - about.qmd
     - pages/*.qmd
   # docs/ (e.g. the package review checklist) is served as-is next to the book.
   resources:
@@ -37,6 +38,8 @@ book:
     left:
       - href: index.qmd
         text: Home
+      - href: about.qmd
+        text: About
 
   chapters:
     - index.qmd
@@ -97,6 +100,8 @@ book:
 
   page-footer:
     center:
+      - text: "About"
+        href: about.qmd
       - text: "Source"
         href: https://github.com/Bioconductor/pkgrevdocs
       - text: "License: CC BY 4.0"

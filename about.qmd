@@ -1,0 +1,37 @@
+---
+title: "About this book"
+---
+
+This book is intended to guide developer audiences in producing high-quality,
+well documented, and interoperable Bioconductor software.
+
+Package maintainers are encouraged to follow these guidelines when developing
+Bioconductor software for several practical reasons:
+* faster and more seamless peer review
+* enhancing interoperability
+* higher code quality and less maintenance
+* fewer unexpected build and check issues
+* clarifying expectations for lifecycle and maintenance workflows
+* collating community standards in one place
+
+## What this is
+
+This book is a collection of chapters for developing Bioconductor software
+aimed at biologists, bioinformaticians, and PhD students alike. It is built
+with [Quarto](https://quarto.org/), executed with `knitr` and published via
+GitHub Actions. The book is open source and is hosted at
+<https://github.com/Bioconductor/contributions.bioconductor.org>. The
+book's original content is released under CC-BY 4.0. It follows Sean Davis's
+[RBiocBook](https://github.com/seandavi/RBiocBook) styling and templates.
+
+## On the use of AI
+
+Artificial intelligence (AI) was not used to write this book. However, AI was
+used to convert the older RMarkdown format into Quarto.
+
+## Citing the book
+
+Consider reading and citing our community guidelines article, "Eleven quick
+tips for writing a Biconductor package" authored by Soneson et al. (2025). It
+provides a concise overview for newcomers to Bioconductor package development.
+
