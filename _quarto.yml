@@ -8,6 +8,8 @@ project:
   # docs/ (e.g. the package review checklist) is served as-is next to the book.
   resources:
     - docs/**
+  # Strip Pandoc span markup from chapter titles in the generated llms.txt.
+  post-render: tools/clean_llms_txt.py
 
 lightbox: true
 
@@ -32,6 +34,9 @@ book:
   reader-mode: true
   back-to-top-navigation: true
   open-graph: true
+  # Emit llms.txt plus a Markdown copy of each page so AI assistants can
+  # ingest the book (quarto >= 1.11).
+  llms-txt: true
 
   navbar:
     title: "Bioconductor Packages: Development, Maintenance, and Peer Review"
