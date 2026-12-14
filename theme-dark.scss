@@ -4,6 +4,10 @@
 // so links and the active sidebar bar read against a dark background.
 $primary: #6ea8d8 !default;
 
+// Headings in Bioconductor green, the headings-color of the original
+// bookdown::bs4_book theme of this book (contributions.bioconductor.org).
+$headings-color: #87b13f !default;
+
 // Darkly ships a taller navbar (padding-y 1rem) than cosmo's (0.5rem), which
 // would make the navbar jump in height when toggling modes. Match cosmo.
 $navbar-padding-y: 0.5rem !default;

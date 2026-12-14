@@ -6,6 +6,10 @@
 // Change this one value to re-tint the whole book.
 $primary: #1864ab !default;
 
+// Headings in Bioconductor green, the headings-color of the original
+// bookdown::bs4_book theme of this book (contributions.bioconductor.org).
+$headings-color: #87b13f !default;
+
 /*-- scss:rules --*/
 
 // GitBook-style sidebar section (part) headings.
