@@ -5,4 +5,7 @@ aliases:
 
 # References
 
+::: {#refs}
+:::
+
 {{< include ../assets/_links.md >}}
