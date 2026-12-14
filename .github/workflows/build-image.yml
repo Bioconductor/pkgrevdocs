@@ -1,5 +1,5 @@
 # Build the book's container image and push it to GHCR, under the repository
-# owner: ghcr.io/<owner>/contributions.bioconductor.org.
+# owner: ghcr.io/<owner>/pkgrevdocs.
 # Runs only when the environment changes (Dockerfile / DESCRIPTION / docker/) or
 # on demand — NOT on every content edit — so the image is a stable, reused
 # environment for render-book.yml.
@@ -40,7 +40,7 @@ jobs:
       - name: Get the image name
         env:
           OWNER: ${{ github.repository_owner }}
-        run: echo "IMAGE=ghcr.io/${OWNER,,}/contributions.bioconductor.org" >> "$GITHUB_ENV"
+        run: echo "IMAGE=ghcr.io/${OWNER,,}/pkgrevdocs" >> "$GITHUB_ENV"
 
       - uses: docker/build-push-action@v7
         with:
