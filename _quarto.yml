@@ -8,6 +8,8 @@ project:
   resources:
     - docs/**
 
+lightbox: true
+
 book:
   title: "Bioconductor Packages: Development, Maintenance, and Peer Review"
   author:
@@ -29,6 +31,12 @@ book:
   reader-mode: true
   back-to-top-navigation: true
   open-graph: true
+
+  navbar:
+    title: "Bioconductor Packages: Development, Maintenance, and Peer Review"
+    left:
+      - href: index.qmd
+        text: Home
 
   chapters:
     - index.qmd
@@ -112,6 +120,19 @@ format:
     link-citations: true
     # Font Awesome, for the <i class="fab fa-..."> icons in the chapters
     include-in-header: pages/includes/header.html
+    code-tools:
+      source: repo
+    fig-cap-location: margin
+    tbl-cap-location: margin
+    code-copy: true
     theme:
-      light: cosmo
-      dark: darkly
+      light: [cosmo, theme.scss]
+      dark: [darkly, theme-dark.scss]
+    linestretch: 1.6
+    smooth-scroll: true
+    toc-depth: 3
+    code-link: true
+    highlight-style: printing
+    code-block-bg: true
+    code-overflow: wrap
+    reference-location: margin
