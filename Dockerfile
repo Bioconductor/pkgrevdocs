@@ -1,6 +1,7 @@
 # Container image the book renders in: R + every package listed in DESCRIPTION
 # + Quarto. Built by .github/workflows/build-image.yml only when the environment
 # changes, so the render workflow (render-book.yml) installs nothing per run.
+# Adapted from The RBioc Book, https://github.com/seandavi/RBiocBook (CC BY 4.0).
 ARG BIOC_VERSION=devel
 FROM bioconductor/bioconductor_docker:${BIOC_VERSION}
 

@@ -4,6 +4,7 @@
 # render starts in seconds. The image is produced by build-image.yml; it is
 # rebuilt there when DESCRIPTION changes, and the book is then rendered again
 # with the new image.
+# Adapted from The RBioc Book, https://github.com/seandavi/RBiocBook (CC BY 4.0).
 name: render-book
 
 on:
