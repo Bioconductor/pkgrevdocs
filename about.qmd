@@ -32,6 +32,6 @@ used to convert the older RMarkdown format into Quarto.
 ## Citing the book
 
 Consider reading and citing our community guidelines article, "Eleven quick
-tips for writing a Biconductor package" authored by Soneson et al. (2025). It
+tips for writing a Biconductor package" authored by @Soneson2025-zr. It
 provides a concise overview for newcomers to Bioconductor package development.
 
