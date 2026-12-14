@@ -1,4 +1,5 @@
-Package: contributions.bioconductor.org
+Package: contributions
+Type: Book
 Title: Bioconductor Packages: Development, Maintenance, and Peer Review
 Description: The Bioconductor project promotes high-quality, well documented,
   and interoperable software. These guidelines help to achieve this objective;
@@ -6,8 +7,8 @@ Description: The Bioconductor project promotes high-quality, well documented,
   difficulty satisfying guidelines should seek advice on the
   [bioc-devel][bioc-devel-mail] mailing list. This file lists the R packages
   the Quarto book needs to render; the book is not an R package.
-Version: 0.99.0
-Date: 2026-11-11
+Version: 1.0.1
+Date: 2021-08-19
 Authors@R: c(
     person("Kevin", "Rue-Albrecht", , "kevinrue67@gmail.com", role = c("aut", "cre")),
     person("Daniela", "Cassol", role = "aut"),
@@ -31,6 +32,5 @@ Depends:
     sessioninfo,
     xml2
 Encoding: UTF-8
-Roxygen: list(markdown = TRUE)
 License: CC BY 4.0
 SystemRequirements: quarto
