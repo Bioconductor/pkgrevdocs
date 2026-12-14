@@ -20,7 +20,7 @@ This book is a collection of chapters for developing Bioconductor software
 aimed at biologists, bioinformaticians, and PhD students alike. It is built
 with [Quarto](https://quarto.org/), executed with `knitr` and published via
 GitHub Actions. The book is open source and is hosted at
-<https://github.com/Bioconductor/contributions.bioconductor.org>. The
+<https://github.com/Bioconductor/pkgrevdocs>. The
 book's original content is released under CC-BY 4.0. It follows Sean Davis's
 [RBiocBook](https://github.com/seandavi/RBiocBook) styling and templates.
 
