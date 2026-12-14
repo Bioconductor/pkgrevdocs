@@ -8,6 +8,12 @@ $primary: #6ea8d8 !default;
 // bookdown::bs4_book theme of this book (contributions.bioconductor.org).
 $headings-color: #87b13f !default;
 
+// Navbar in Bioconductor blue: the logo's #1a81c2, darkened 5% so the
+// navbar text meets the WCAG AA contrast ratio (4.5:1).
+$navbar-bg: #197bb8 !default;
+// White navbar text: darkly's light grey falls short of 4.5:1 on it.
+$navbar-fg: #ffffff !default;
+
 // Darkly ships a taller navbar (padding-y 1rem) than cosmo's (0.5rem), which
 // would make the navbar jump in height when toggling modes. Match cosmo.
 $navbar-padding-y: 0.5rem !default;
