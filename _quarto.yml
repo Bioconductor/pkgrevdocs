@@ -130,8 +130,6 @@ format:
     link-citations: true
     # Font Awesome, for the <i class="fab fa-..."> icons in the chapters
     include-in-header: pages/includes/header.html
-    code-tools:
-      source: repo
     fig-cap-location: margin
     tbl-cap-location: margin
     code-copy: true
