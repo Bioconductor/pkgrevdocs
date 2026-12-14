@@ -1,0 +1,33 @@
+## Appended to the image's Rprofile.site: install CRAN and Bioconductor
+## packages as Linux binaries where they exist, and from source otherwise
+local({
+    ## CRAN: Posit binaries for this Ubuntu release; plain CRAN elsewhere
+    cran <- "https://cloud.r-project.org"
+    codename <- character()
+    if (file.exists("/etc/os-release")) {
+        osr <- readLines("/etc/os-release", warn = FALSE)
+        codename <- gsub("^UBUNTU_CODENAME=|\"", "", grep("^UBUNTU_CODENAME=", osr, value = TRUE))
+        if (length(codename) == 1L && nzchar(codename))
+            cran <- sprintf("https://p3m.dev/cran/__linux__/%s/latest", codename)
+    }
+    options(repos = c(CRAN = cran), useFancyQuotes = FALSE, Ncpus = 2L)
+
+    ## Bioconductor: opt in to Linux binaries when BiocManager loads, if the
+    ## repository for this Bioc version, distro, arch and R minor exists
+    if (length(codename) == 1L && nzchar(codename))
+        setHook(packageEvent("BiocManager", "onLoad"), function(...) {
+            if (nzchar(Sys.getenv("BIOCMANAGER_SITE_REPOSITORY")) ||
+                !is.null(getOption("BiocManager.site_repository")))
+                return(invisible())
+            tryCatch({
+                url <- sprintf(
+                    "https://bioconductor.org/packages/%s/bioc/bin/linux/%s-%s/%s/",
+                    BiocManager::version(), codename, R.version$arch,
+                    sub("\\.[0-9]+$", "", as.character(getRversion()))
+                )
+                hdr <- curlGetHeaders(paste0(url, "src/contrib/PACKAGES"), timeout = 5)
+                if (identical(attr(hdr, "status"), 200L))
+                    options(BiocManager.site_repository = url)
+            }, error = function(e) NULL)
+        })
+})
