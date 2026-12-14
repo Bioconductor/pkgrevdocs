@@ -1,0 +1,97 @@
+# Render the book inside the prebuilt container image
+# (ghcr.io/bioconductor/contributions.bioconductor.org), which already has R, the
+# packages listed in DESCRIPTION and Quarto. No per-run package install, so the
+# render starts in seconds. The image is produced by build-image.yml; it is
+# rebuilt there when DESCRIPTION changes.
+name: render-book
+
+on:
+  push:
+    branches: [devel]
+  ## Pull requests render the book without deploying it; the rendered book is
+  ## available as the `book` artifact of the run
+  pull_request:
+    branches: [devel]
+  workflow_dispatch:
+
+permissions: read-all
+
+# Serialize runs per ref so a newer commit supersedes an older one, and an older
+# commit's render can never overwrite a newer one's deployed site.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    # Backstop: a render that hangs would otherwise sit until GitHub's 6h
+    # default. The Render step below also self-bounds with `timeout`.
+    timeout-minutes: 30
+    container:
+      image: ghcr.io/bioconductor/contributions.bioconductor.org:latest
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    permissions:
+      contents: read
+      packages: read
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Mark workspace safe for git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Check dependency completeness
+        # Fast fail if a chapter uses a package not declared in DESCRIPTION (the
+        # image is built from DESCRIPTION, so this also guards image drift).
+        run: Rscript tools/check-deps.R
+
+      - name: Render
+        # Self-bounded render: `timeout` aborts a stalled render (SIGINT, then
+        # SIGKILL after 60s), and the log tail is dumped on any non-zero exit.
+        # shell: bash is required — container `run:` defaults to sh (dash),
+        # which rejects `set -o pipefail`.
+        shell: bash
+        run: |
+          export R_DEFAULT_INTERNET_TIMEOUT=120
+          set -o pipefail
+          timeout --signal=INT --kill-after=60 1200 quarto render 2>&1 | tee /tmp/render.log
+          rc=$?
+          if [ "$rc" -ne 0 ]; then
+            echo "::group::render.log tail (exit $rc; 124 = step timeout)"
+            tail -120 /tmp/render.log
+            echo "::endgroup::"
+            echo "::error::quarto render failed (exit $rc)"
+            exit "$rc"
+          fi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: book
+          path: _book
+
+      - name: Upload book to GitHub Pages
+        if: github.event_name == 'push' && github.ref_name == 'devel'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _book
+
+  # Deploy on a stock runner, from the Pages artifact of the render job. The
+  # site's GitHub Pages source is "GitHub Actions".
+  deploy:
+    if: github.event_name == 'push' && github.ref_name == 'devel'
+    needs: render
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy book to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
