@@ -1,8 +1,9 @@
 # Render the book inside the prebuilt container image
-# (ghcr.io/bioconductor/contributions.bioconductor.org), which already has R, the
+# (ghcr.io/<owner>/contributions.bioconductor.org), which already has R, the
 # packages listed in DESCRIPTION and Quarto. No per-run package install, so the
 # render starts in seconds. The image is produced by build-image.yml; it is
-# rebuilt there when DESCRIPTION changes.
+# rebuilt there when DESCRIPTION changes, and the book is then rendered again
+# with the new image.
 name: render-book
 
 on:
@@ -11,6 +12,13 @@ on:
   ## Pull requests render the book without deploying it; the rendered book is
   ## available as the `book` artifact of the run
   pull_request:
+    branches: [devel]
+  ## A rebuilt image (e.g. for a package added to DESCRIPTION) renders and
+  ## deploys the book again: the render started by the same push used the
+  ## previous image
+  workflow_run:
+    workflows: [build-image]
+    types: [completed]
     branches: [devel]
   workflow_dispatch:
 
@@ -23,13 +31,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The image lives under the repository owner (ghcr.io/bioconductor upstream,
+  # the fork owner's on a fork). GHCR names must be lowercase, and expressions
+  # cannot lowercase, so compute the name here for the render job's container.
+  image:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    outputs:
+      name: ${{ steps.name.outputs.name }}
+    steps:
+      - id: name
+        env:
+          OWNER: ${{ github.repository_owner }}
+        run: echo "name=ghcr.io/${OWNER,,}/contributions.bioconductor.org:latest" >> "$GITHUB_OUTPUT"
+
   render:
+    needs: image
     runs-on: ubuntu-latest
     # Backstop: a render that hangs would otherwise sit until GitHub's 6h
     # default. The Render step below also self-bounds with `timeout`.
     timeout-minutes: 30
     container:
-      image: ghcr.io/bioconductor/contributions.bioconductor.org:latest
+      image: ${{ needs.image.outputs.name }}
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
@@ -74,7 +97,7 @@ jobs:
           path: _book
 
       - name: Upload book to GitHub Pages
-        if: github.event_name == 'push' && github.ref_name == 'devel'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_run') && github.ref_name == 'devel'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _book
@@ -82,7 +105,7 @@ jobs:
   # Deploy on a stock runner, from the Pages artifact of the render job. The
   # site's GitHub Pages source is "GitHub Actions".
   deploy:
-    if: github.event_name == 'push' && github.ref_name == 'devel'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_run') && github.ref_name == 'devel'
     needs: render
     runs-on: ubuntu-latest
     permissions:

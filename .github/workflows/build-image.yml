@@ -1,4 +1,5 @@
-# Build the book's container image and push it to GHCR.
+# Build the book's container image and push it to GHCR, under the repository
+# owner: ghcr.io/<owner>/contributions.bioconductor.org.
 # Runs only when the environment changes (Dockerfile / DESCRIPTION / docker/) or
 # on demand — NOT on every content edit — so the image is a stable, reused
 # environment for render-book.yml.
@@ -32,12 +33,20 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # Push to the namespace of the repository owner (ghcr.io/bioconductor
+      # upstream, the fork owner's on a fork): a workflow can only publish
+      # packages there. GHCR names must be lowercase.
+      - name: Get the image name
+        env:
+          OWNER: ${{ github.repository_owner }}
+        run: echo "IMAGE=ghcr.io/${OWNER,,}/contributions.bioconductor.org" >> "$GITHUB_ENV"
+
       - uses: docker/build-push-action@v7
         with:
           context: .
           push: true
           tags: |
-            ghcr.io/bioconductor/contributions.bioconductor.org:latest
-            ghcr.io/bioconductor/contributions.bioconductor.org:${{ github.sha }}
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
