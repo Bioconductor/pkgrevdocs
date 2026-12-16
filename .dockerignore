@@ -1,4 +1,0 @@
-# The image build only needs DESCRIPTION and docker/: keep the build context tiny.
-*
-!DESCRIPTION
-!docker/

@@ -7,7 +7,7 @@
 # DESCRIPTION's `Depends:` field. Base and recommended packages (always shipped
 # with R) are exempt.
 #
-# Why: the render runs in a container image built from DESCRIPTION, so a
+# Why: GitHub Actions installs only the packages declared in DESCRIPTION, so a
 # chapter that uses an undeclared package fails the render with "there is no
 # package called X". Running this BEFORE the render step reports it in seconds,
 # with the chapter that needs it.
