@@ -36,6 +36,16 @@ jobs:
         with:
           use-public-rspm: true
 
+      # pak, which setup-r-dependencies installs with, can map R to an
+      # out-of-date Bioconductor version; install from the version BiocManager
+      # considers valid for this R instead.
+      - name: Use BiocManager's Bioconductor version
+        run: |
+          install.packages("BiocManager")
+          cat("R_BIOC_VERSION=", format(BiocManager::version()), "\n",
+              sep = "", file = Sys.getenv("GITHUB_ENV"), append = TRUE)
+        shell: Rscript {0}
+
       - uses: r-lib/actions/setup-r-dependencies@v2
 
       # Quarto >= 1.11 renders llms.txt and a Markdown copy of every page.
