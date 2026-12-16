@@ -48,10 +48,12 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
 
-      # Quarto >= 1.11 renders llms.txt and a Markdown copy of every page.
+      # Quarto >= 1.11 renders llms.txt and a Markdown copy of every page. Take
+      # the latest release: a pinned version older than the one the runner
+      # image ships fails to install, since apt refuses the downgrade.
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
-          version: 1.11.5
+          version: release
 
       - name: Check dependency completeness
         # Fast fail if a chapter uses a package not declared in DESCRIPTION.
