@@ -116,9 +116,6 @@ bibliography:
   - assets/book.bib
   - assets/packages.bib
 
-filters:
-  - extensions/tools-tabset-ext/tools-tabset.lua
-
 knitr:
   opts_chunk:
     collapse: true
