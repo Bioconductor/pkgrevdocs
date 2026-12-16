@@ -1,7 +1,6 @@
 <!-- badges: start -->
 📦 [Repo](https://github.com/Bioconductor/pkgrevdocs)   
 📖 [Book](https://contributions.bioconductor.org) [![deployment](https://img.shields.io/github/actions/workflow/status/Bioconductor/pkgrevdocs/render-book.yml?label=Book%20deployment)](https://github.com/Bioconductor/pkgrevdocs/actions/workflows/render-book.yml)  
-🐳 [Docker](https://github.com/orgs/Bioconductor/packages/container/package/pkgrevdocs) [![build-image](https://img.shields.io/github/actions/workflow/status/Bioconductor/pkgrevdocs/build-image.yml?label=Docker%20image)](https://github.com/Bioconductor/pkgrevdocs/actions/workflows/build-image.yml)  
 <!-- badges: end -->
 
 Bioconductor Packages: Guidelines for Developers and Reviewers
@@ -32,10 +31,8 @@ The book is a [Quarto](https://quarto.org/) book, rendered with `quarto render`.
 * `DESCRIPTION` lists the R packages the book needs under `Depends:`; the book is not an R package.
 * `docs/` (e.g. the package review checklist) is copied into the deployed site as-is.
 
-Deployment is done via GitHub Actions:
-
-* [`build-image`](https://github.com/Bioconductor/pkgrevdocs/actions/workflows/build-image.yml) builds a Docker image with R, the packages in `DESCRIPTION` and Quarto, and pushes it to the [GitHub Container registry](https://github.com/orgs/Bioconductor/packages/container/package/pkgrevdocs). It runs only when `Dockerfile`, `DESCRIPTION` or `docker/` change on `devel`, or on demand;
-* [`render-book`](https://github.com/Bioconductor/pkgrevdocs/actions/workflows/render-book.yml) renders the book in that image. On every push to `devel` it deploys the book to GitHub Pages; for pull requests to `devel`, the rendered book is available as a downloadable `book` artifact of the workflow run.
+Deployment is done via GitHub Actions: [`render-book`](https://github.com/Bioconductor/pkgrevdocs/actions/workflows/render-book.yml) sets up R, the packages in `DESCRIPTION` and Quarto, and renders the book.
+On every push to `devel` it deploys the book to GitHub Pages; for pull requests to `devel`, the rendered book is available as a downloadable `book` artifact of the workflow run.
 
 A chapter that needs a new R package must add it to `Depends:` in `DESCRIPTION`; `Rscript tools/check-deps.R` checks this, and runs before every render.
 
@@ -65,15 +62,6 @@ quarto preview
 This renders the book, opens it in your browser and re-renders each page as you save it.
 To render the book once without the preview server, run `quarto render`.
 The rendered book is written to `_book/`, which git ignores.
-
-### Build the Docker image
-
-To render the book exactly as GitHub Actions does, build the image and render inside it:
-
-```sh
-docker build -t pkgrevdocs .
-docker run --rm -v "$PWD":/book -w /book pkgrevdocs quarto render
-```
 
 ## Original sources
 

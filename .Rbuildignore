@@ -3,6 +3,4 @@
 ^\.github$
 ^NOTES\.md$
 ^README\.Rmd$
-^Dockerfile$
 ^docs$
-^docker$
