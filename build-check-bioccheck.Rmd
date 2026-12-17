@@ -16,7 +16,9 @@ GitHub Action to mimic the submission process environment. You will need to
 ensure your [repository
 settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository)
 have GitHub actions enabled. The process for setting up the workflow to run
-build, check and BiocCheck in github actions is documented on the R-Universe help page section for [Bioconductor and R-universe](https://docs.r-universe.dev/bioconductor/#debugging-the-ci)
+build, check and BiocCheck in github actions is documented on the R-Universe help page section for [Bioconductor and R-universe](https://docs.r-universe.dev/bioconductor/#debugging-the-ci).
+
+You can also add a GitHub Actions workflow using R-universe through the helper [`biocthis::use_bioc_runiverse_action()`](https://lcolladotor.github.io/biocthis/reference/use_bioc_runiverse_action.html), and if you want, add a badge to inspect the results from this GitHub Action with [`biocthis::use_bioc_runiverse_badge()`](https://lcolladotor.github.io/biocthis/reference/bioc_badges.html).
 
 
 
