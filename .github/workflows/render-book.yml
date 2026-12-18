@@ -22,7 +22,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  render:
+  # Named `build`: branch protection on devel requires a check of that name.
+  build:
     runs-on: ubuntu-latest
     # Backstop: a render that hangs would otherwise sit until GitHub's 6h
     # default. The Render step below also self-bounds with `timeout`.
@@ -87,11 +88,11 @@ jobs:
         with:
           path: _book
 
-  # Deploy from the Pages artifact of the render job. The site's GitHub Pages
+  # Deploy from the Pages artifact of the build job. The site's GitHub Pages
   # source is "GitHub Actions".
   deploy:
     if: github.event_name != 'pull_request' && github.ref_name == 'devel'
-    needs: render
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       pages: write
